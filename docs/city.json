@@ -1,0 +1,1553 @@
+{
+ "materials": {
+  "Concrete_Gray": {
+   "kind": "facade",
+   "name": "Concrete_Gray",
+   "wall_dark": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "wall_light": [
+    0.12,
+    0.115,
+    0.11
+   ],
+   "metallic": 0.0,
+   "rough": 0.85,
+   "windows": true,
+   "floor_h": 3.0,
+   "col_w": 1.8,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.3,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Concrete_Brown": {
+   "kind": "facade",
+   "name": "Concrete_Brown",
+   "wall_dark": [
+    0.035,
+    0.022,
+    0.014
+   ],
+   "wall_light": [
+    0.13,
+    0.09,
+    0.06
+   ],
+   "metallic": 0.0,
+   "rough": 0.85,
+   "windows": true,
+   "floor_h": 3.0,
+   "col_w": 2.2,
+   "win": [
+    0.25,
+    0.75,
+    0.35,
+    0.8
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Rusty_Metal": {
+   "kind": "facade",
+   "name": "Rusty_Metal",
+   "wall_dark": [
+    0.03,
+    0.012,
+    0.006
+   ],
+   "wall_light": [
+    0.2,
+    0.08,
+    0.03
+   ],
+   "metallic": 0.6,
+   "rough": 0.7,
+   "windows": true,
+   "floor_h": 3.0,
+   "col_w": 1.5,
+   "win": [
+    0.3,
+    0.7,
+    0.45,
+    0.75
+   ],
+   "lit_ratio": 0.25,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Grime_Dark": {
+   "kind": "facade",
+   "name": "Grime_Dark",
+   "wall_dark": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "wall_light": [
+    0.06,
+    0.055,
+    0.05
+   ],
+   "metallic": 0.0,
+   "rough": 0.85,
+   "windows": true,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.4,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.9,
+     0.85,
+     0.7
+    ],
+    [
+     0.5,
+     0.9,
+     0.85
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Rust": {
+   "kind": "facade",
+   "name": "Rust",
+   "wall_dark": [
+    0.03,
+    0.012,
+    0.006
+   ],
+   "wall_light": [
+    0.22,
+    0.09,
+    0.03
+   ],
+   "metallic": 0.7,
+   "rough": 0.65,
+   "windows": false,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Cable": {
+   "kind": "facade",
+   "name": "Cable",
+   "wall_dark": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "wall_light": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "windows": false,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Sign_Board": {
+   "kind": "facade",
+   "name": "Sign_Board",
+   "wall_dark": [
+    0.006,
+    0.006,
+    0.008
+   ],
+   "wall_light": [
+    0.02,
+    0.02,
+    0.025
+   ],
+   "metallic": 0.5,
+   "rough": 0.4,
+   "windows": false,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Elite_Wall": {
+   "kind": "facade",
+   "name": "Elite_Wall",
+   "wall_dark": [
+    0.04,
+    0.045,
+    0.06
+   ],
+   "wall_light": [
+    0.1,
+    0.11,
+    0.14
+   ],
+   "metallic": 0.4,
+   "rough": 0.35,
+   "windows": false,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Villa": {
+   "kind": "facade",
+   "name": "Villa",
+   "wall_dark": [
+    0.5,
+    0.5,
+    0.52
+   ],
+   "wall_light": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "metallic": 0.0,
+   "rough": 0.3,
+   "windows": true,
+   "floor_h": 3.0,
+   "col_w": 2.5,
+   "win": [
+    0.1,
+    0.9,
+    0.2,
+    0.9
+   ],
+   "lit_ratio": 0.7,
+   "win_strength": 2.5,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Wet_Pavement": {
+   "kind": "wet",
+   "name": "Wet_Pavement",
+   "color": [
+    0.03,
+    0.03,
+    0.035
+   ]
+  },
+  "Brick": {
+   "kind": "facade",
+   "name": "Brick",
+   "wall_dark": [
+    0.07,
+    0.025,
+    0.015
+   ],
+   "wall_light": [
+    0.19,
+    0.075,
+    0.045
+   ],
+   "metallic": 0.0,
+   "rough": 0.85,
+   "windows": true,
+   "floor_h": 3.0,
+   "col_w": 1.6,
+   "win": [
+    0.25,
+    0.75,
+    0.35,
+    0.8
+   ],
+   "lit_ratio": 0.4,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Concrete_Light": {
+   "kind": "facade",
+   "name": "Concrete_Light",
+   "wall_dark": [
+    0.09,
+    0.09,
+    0.09
+   ],
+   "wall_light": [
+    0.22,
+    0.21,
+    0.2
+   ],
+   "metallic": 0.0,
+   "rough": 0.85,
+   "windows": true,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.15,
+    0.85,
+    0.3,
+    0.85
+   ],
+   "lit_ratio": 0.45,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Office_Tan": {
+   "kind": "facade",
+   "name": "Office_Tan",
+   "wall_dark": [
+    0.1,
+    0.075,
+    0.05
+   ],
+   "wall_light": [
+    0.26,
+    0.19,
+    0.12
+   ],
+   "metallic": 0.0,
+   "rough": 0.85,
+   "windows": true,
+   "floor_h": 3.0,
+   "col_w": 2.4,
+   "win": [
+    0.1,
+    0.9,
+    0.25,
+    0.85
+   ],
+   "lit_ratio": 0.5,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Roof_Concrete": {
+   "kind": "facade",
+   "name": "Roof_Concrete",
+   "wall_dark": [
+    0.04,
+    0.04,
+    0.042
+   ],
+   "wall_light": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "metallic": 0.0,
+   "rough": 0.85,
+   "windows": false,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Metal_Gray": {
+   "kind": "facade",
+   "name": "Metal_Gray",
+   "wall_dark": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "wall_light": [
+    0.18,
+    0.18,
+    0.19
+   ],
+   "metallic": 0.8,
+   "rough": 0.45,
+   "windows": false,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Corrugated_Tin": {
+   "kind": "tin",
+   "name": "Corrugated_Tin"
+  },
+  "Tower_Sky_Gold": {
+   "kind": "facade",
+   "name": "Tower_Sky_Gold",
+   "wall_dark": [
+    0.04,
+    0.12,
+    0.3
+   ],
+   "wall_light": [
+    0.1,
+    0.26,
+    0.55
+   ],
+   "metallic": 0.9,
+   "rough": 0.14,
+   "windows": true,
+   "floor_h": 3.5,
+   "col_w": 2.2,
+   "win": [
+    0.06,
+    0.94,
+    0.12,
+    0.94
+   ],
+   "lit_ratio": 0.22,
+   "win_strength": 1.6,
+   "palette": [
+    [
+     0.55,
+     0.78,
+     1.0
+    ],
+    [
+     0.85,
+     0.93,
+     1.0
+    ],
+    [
+     1.0,
+     0.82,
+     0.55
+    ]
+   ],
+   "glass": [
+    0.2,
+    0.5,
+    1.0
+   ],
+   "sky_glow": 1.0,
+   "band": [
+    1.0,
+    0.62,
+    0.2
+   ],
+   "band_every": 6
+  },
+  "Tower_Sky_Ice": {
+   "kind": "facade",
+   "name": "Tower_Sky_Ice",
+   "wall_dark": [
+    0.04,
+    0.12,
+    0.3
+   ],
+   "wall_light": [
+    0.1,
+    0.26,
+    0.55
+   ],
+   "metallic": 0.9,
+   "rough": 0.14,
+   "windows": true,
+   "floor_h": 3.5,
+   "col_w": 2.2,
+   "win": [
+    0.06,
+    0.94,
+    0.12,
+    0.94
+   ],
+   "lit_ratio": 0.22,
+   "win_strength": 1.6,
+   "palette": [
+    [
+     0.55,
+     0.78,
+     1.0
+    ],
+    [
+     0.85,
+     0.93,
+     1.0
+    ],
+    [
+     1.0,
+     0.82,
+     0.55
+    ]
+   ],
+   "glass": [
+    0.2,
+    0.5,
+    1.0
+   ],
+   "sky_glow": 1.0,
+   "band": [
+    0.6,
+    0.85,
+    1.0
+   ],
+   "band_every": 6
+  },
+  "Trim_Gold": {
+   "kind": "emission",
+   "name": "Trim_Gold",
+   "color": [
+    1.0,
+    0.62,
+    0.2
+   ],
+   "strength": 10.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Trim_Ice": {
+   "kind": "emission",
+   "name": "Trim_Ice",
+   "color": [
+    0.6,
+    0.85,
+    1.0
+   ],
+   "strength": 10.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Neon_pink": {
+   "kind": "emission",
+   "name": "Neon_pink",
+   "color": [
+    1.0,
+    0.03,
+    0.35
+   ],
+   "strength": 14.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Neon_green": {
+   "kind": "emission",
+   "name": "Neon_green",
+   "color": [
+    0.35,
+    1.0,
+    0.02
+   ],
+   "strength": 14.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Neon_blue": {
+   "kind": "emission",
+   "name": "Neon_blue",
+   "color": [
+    0.02,
+    0.3,
+    1.0
+   ],
+   "strength": 14.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Holo_pink": {
+   "kind": "emission",
+   "name": "Holo_pink",
+   "color": [
+    1.0,
+    0.03,
+    0.35
+   ],
+   "strength": 5.0,
+   "pattern": true,
+   "transparent": 0.25
+  },
+  "Holo_green": {
+   "kind": "emission",
+   "name": "Holo_green",
+   "color": [
+    0.35,
+    1.0,
+    0.02
+   ],
+   "strength": 5.0,
+   "pattern": true,
+   "transparent": 0.25
+  },
+  "Holo_blue": {
+   "kind": "emission",
+   "name": "Holo_blue",
+   "color": [
+    0.02,
+    0.3,
+    1.0
+   ],
+   "strength": 5.0,
+   "pattern": true,
+   "transparent": 0.25
+  },
+  "Bulb_Yellow": {
+   "kind": "emission",
+   "name": "Bulb_Yellow",
+   "color": [
+    1.0,
+    0.7,
+    0.25
+   ],
+   "strength": 12.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Shack_Window": {
+   "kind": "emission",
+   "name": "Shack_Window",
+   "color": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "strength": 5.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Fire": {
+   "kind": "emission",
+   "name": "Fire",
+   "color": [
+    1.0,
+    0.25,
+    0.04
+   ],
+   "strength": 30.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Beacon_Red": {
+   "kind": "emission",
+   "name": "Beacon_Red",
+   "color": [
+    1.0,
+    0.02,
+    0.01
+   ],
+   "strength": 40.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Desert_Road": {
+   "kind": "facade",
+   "name": "Desert_Road",
+   "wall_dark": [
+    0.03,
+    0.027,
+    0.024
+   ],
+   "wall_light": [
+    0.16,
+    0.12,
+    0.08
+   ],
+   "metallic": 0.0,
+   "rough": 0.85,
+   "windows": false,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Desert_Rock": {
+   "kind": "facade",
+   "name": "Desert_Rock",
+   "wall_dark": [
+    0.07,
+    0.04,
+    0.025
+   ],
+   "wall_light": [
+    0.24,
+    0.15,
+    0.09
+   ],
+   "metallic": 0.0,
+   "rough": 0.9,
+   "windows": false,
+   "floor_h": 3.0,
+   "col_w": 2.0,
+   "win": [
+    0.3,
+    0.7,
+    0.4,
+    0.78
+   ],
+   "lit_ratio": 0.35,
+   "win_strength": 1.1,
+   "palette": [
+    [
+     1.0,
+     0.45,
+     0.12
+    ],
+    [
+     1.0,
+     0.75,
+     0.42
+    ],
+    [
+     0.65,
+     0.8,
+     1.0
+    ]
+   ],
+   "glass": [
+    0.01,
+    0.012,
+    0.018
+   ],
+   "sky_glow": 0.0,
+   "band": null,
+   "band_every": 5
+  },
+  "Wall_Lamp": {
+   "kind": "emission",
+   "name": "Wall_Lamp",
+   "color": [
+    0.75,
+    0.88,
+    1.0
+   ],
+   "strength": 28.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Wall_Slit": {
+   "kind": "emission",
+   "name": "Wall_Slit",
+   "color": [
+    1.0,
+    0.62,
+    0.28
+   ],
+   "strength": 9.0,
+   "pattern": false,
+   "transparent": 0.0
+  },
+  "Gate_Warning": {
+   "kind": "emission",
+   "name": "Gate_Warning",
+   "color": [
+    1.0,
+    0.32,
+    0.03
+   ],
+   "strength": 16.0,
+   "pattern": false,
+   "transparent": 0.0
+  }
+ },
+ "meshes": [
+  "Beacon_Red",
+  "Brick",
+  "Bulb_Yellow",
+  "Cable",
+  "Concrete_Brown",
+  "Concrete_Gray",
+  "Concrete_Light",
+  "Corrugated_Tin",
+  "Desert_Ground",
+  "Desert_Road",
+  "Desert_Rock",
+  "Elite_Wall",
+  "Fire",
+  "Gate_Warning",
+  "Grime_Dark",
+  "Holo_blue",
+  "Holo_green",
+  "Holo_pink",
+  "Metal_Gray",
+  "Neon_blue",
+  "Neon_green",
+  "Neon_pink",
+  "Office_Tan",
+  "Roof_Concrete",
+  "Rust",
+  "Rusty_Metal",
+  "Shack_Window",
+  "Sign_Board",
+  "Tower_Sky_Gold",
+  "Tower_Sky_Ice",
+  "Trim_Gold",
+  "Trim_Ice",
+  "Villa",
+  "Wall_Concrete",
+  "Wall_Lamp",
+  "Wall_Slit",
+  "Wet_Pavement"
+ ],
+ "cameras": [
+  {
+   "name": "Cam_01_Street_Alley",
+   "pos": [
+    -8.0,
+    -195.0,
+    1.7000000476837158
+   ],
+   "target": [
+    -8.0,
+    -5.0742645263671875,
+    64.37549591064453
+   ],
+   "lens": 14.0
+  },
+  {
+   "name": "Cam_02_Wide_Aerial",
+   "pos": [
+    -1000.2952270507812,
+    -1524.2593994140625,
+    600.0
+   ],
+   "target": [
+    -893.1132202148438,
+    -1360.9344482421875,
+    557.139892578125
+   ],
+   "lens": 28.0
+  },
+  {
+   "name": "Cam_03_Top_Down",
+   "pos": [
+    0.0,
+    0.0,
+    2048.2236328125
+   ],
+   "target": [
+    0.0,
+    0.0,
+    1848.2236328125
+   ],
+   "lens": 30.0
+  },
+  {
+   "name": "Cam_04_Wide_Opposite",
+   "pos": [
+    1000.2952270507812,
+    1524.2593994140625,
+    600.0
+   ],
+   "target": [
+    893.11328125,
+    1360.9344482421875,
+    557.139892578125
+   ],
+   "lens": 28.0
+  },
+  {
+   "name": "Cam_05_Side_Layers",
+   "pos": [
+    -1524.2593994140625,
+    -142.89932250976562,
+    45.0
+   ],
+   "target": [
+    -1325.79296875,
+    -124.29310607910156,
+    61.275657653808594
+   ],
+   "lens": 28.0
+  },
+  {
+   "name": "Cam_06_Low_Flyover",
+   "pos": [
+    595.413818359375,
+    -166.71588134765625,
+    110.0
+   ],
+   "target": [
+    405.79827880859375,
+    -113.62350463867188,
+    145.03060913085938
+   ],
+   "lens": 24.0
+  },
+  {
+   "name": "Cam_07_Rooftop_Drone",
+   "pos": [
+    -235.31304931640625,
+    -254.06556701660156,
+    48.0
+   ],
+   "target": [
+    -106.00529479980469,
+    -114.45309448242188,
+    109.54560852050781
+   ],
+   "lens": 20.0
+  },
+  {
+   "name": "Cam_08_Tower_Top_Lookdown",
+   "pos": [
+    21.555927276611328,
+    -19.634241104125977,
+    533.0
+   ],
+   "target": [
+    52.61177444458008,
+    -115.21432495117188,
+    360.0838928222656
+   ],
+   "lens": 22.0
+  },
+  {
+   "name": "Cam_09_Sky_Platform",
+   "pos": [
+    38.81721115112305,
+    -72.7590103149414,
+    215.3953399658203
+   ],
+   "target": [
+    -21.296092987060547,
+    112.2507095336914,
+    168.94326782226562
+   ],
+   "lens": 22.0
+  },
+  {
+   "name": "Cam_10_Main_Street",
+   "pos": [
+    -360.02386474609375,
+    -243.0,
+    1.7000000476837158
+   ],
+   "target": [
+    -160.37266540527344,
+    -243.00001525878906,
+    13.506804466247559
+   ],
+   "lens": 20.0
+  },
+  {
+   "name": "Cam_11_Shanty_District",
+   "pos": [
+    137.0,
+    185.64999389648438,
+    40.0
+   ],
+   "target": [
+    222.12570190429688,
+    304.8258972167969,
+    -96.20101928710938
+   ],
+   "lens": 28.0
+  },
+  {
+   "name": "Cam_12_Long_Alley",
+   "pos": [
+    -208.0,
+    -337.72967529296875,
+    1.7000000476837158
+   ],
+   "target": [
+    -208.0,
+    -137.79869079589844,
+    6.953315734863281
+   ],
+   "lens": 18.0
+  },
+  {
+   "name": "Cam_13_Elite_Wall",
+   "pos": [
+    52.5,
+    -90.93266296386719,
+    17.700000762939453
+   ],
+   "target": [
+    11.311897277832031,
+    -19.592788696289062,
+    199.94752502441406
+   ],
+   "lens": 16.0
+  },
+  {
+   "name": "Cam_14_City_Gate",
+   "pos": [
+    -513.7769775390625,
+    -520.972412109375,
+    3.9970879554748535
+   ],
+   "target": [
+    -376.0699462890625,
+    -381.33685302734375,
+    43.22322463989258
+   ],
+   "lens": 26.0
+  },
+  {
+   "name": "Cam_15_Wall_Walk",
+   "pos": [
+    -479.7613525390625,
+    53.84067153930664,
+    52.0
+   ],
+   "target": [
+    -491.2355041503906,
+    -145.72042846679688,
+    45.388553619384766
+   ],
+   "lens": 16.0
+  },
+  {
+   "name": "Cam_16_Desert_Dunes",
+   "pos": [
+    -29.625648498535156,
+    -1299.5023193359375,
+    8.732636451721191
+   ],
+   "target": [
+    -25.11098289489746,
+    -1101.4705810546875,
+    36.35609436035156
+   ],
+   "lens": 30.0
+  },
+  {
+   "name": "Cam_17_Desert_Highway",
+   "pos": [
+    -46.74338150024414,
+    2724.2470703125,
+    7.443241119384766
+   ],
+   "target": [
+    -43.31692123413086,
+    2524.549560546875,
+    17.893150329589844
+   ],
+   "lens": 65.0
+  },
+  {
+   "name": "Cam_18_Squatter_Camp",
+   "pos": [
+    -598.1091918945312,
+    -4.836495399475098,
+    2.216820001602173
+   ],
+   "target": [
+    -401.66973876953125,
+    -3.248065948486328,
+    39.75382995605469
+   ],
+   "lens": 22.0
+  },
+  {
+   "name": "Cam_19_Wall_Foot",
+   "pos": [
+    -501.1455993652344,
+    42.85178756713867,
+    1.7000000476837158
+   ],
+   "target": [
+    -489.87261962890625,
+    -149.5991668701172,
+    54.94989776611328
+   ],
+   "lens": 15.0
+  },
+  {
+   "name": "Cam_20_Inside_The_Wall",
+   "pos": [
+    -436.79443359375,
+    -63.87889099121094,
+    12.0
+   ],
+   "target": [
+    -632.4927978515625,
+    -75.70870971679688,
+    51.52482223510742
+   ],
+   "lens": 18.0
+  },
+  {
+   "name": "Cam_21_Gate_Aerial",
+   "pos": [
+    -769.4197998046875,
+    101.01730346679688,
+    135.0
+   ],
+   "target": [
+    -598.779296875,
+    183.77035522460938,
+    71.48822021484375
+   ],
+   "lens": 26.0
+  }
+ ],
+ "city_r": 476.33106855611044,
+ "edge_waves": [
+  [
+   2,
+   0.13,
+   4.44892653036018
+  ],
+  [
+   3,
+   0.09,
+   4.124527251834795
+  ],
+  [
+   5,
+   0.06,
+   0.5675163622016967
+  ],
+  [
+   9,
+   0.03,
+   3.0287470692976135
+  ]
+ ],
+ "haze_height": 85.0,
+ "smog_spill": 0.08,
+ "wall_height": 46.0,
+ "sun_direction": [
+  -0.6396021842956543,
+  -0.42640143632888794,
+  0.6396021842956543
+ ],
+ "moon_direction": [
+  -0.3830222487449646,
+  0.663413941860199,
+  0.6427876353263855
+ ],
+ "sky_zenith": [
+  0.02,
+  0.12,
+  0.6
+ ],
+ "sky_horizon": [
+  0.95,
+  0.8,
+  0.62
+ ],
+ "night_zenith": [
+  0.002,
+  0.003,
+  0.01
+ ],
+ "night_horizon": [
+  0.025,
+  0.03,
+  0.06
+ ],
+ "smog_color": [
+  0.2,
+  0.18,
+  0.16
+ ],
+ "smog_glow_color": [
+  1.0,
+  0.5,
+  0.12
+ ],
+ "seep_color": [
+  1.0,
+  0.5,
+  0.12
+ ],
+ "moon_color": [
+  0.42,
+  0.56,
+  1.0
+ ],
+ "desert_radius": 9000.0
+}

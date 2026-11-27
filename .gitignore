@@ -1,0 +1,6 @@
+progress/
+*.blend1
+__pycache__/
+.DS_Store
+/cyberpunk_city.blend
+/render_*.png

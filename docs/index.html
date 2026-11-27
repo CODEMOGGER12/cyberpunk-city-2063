@@ -3,68 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>City 2063 · 3D viewer</title>
-<meta name="description" content="A procedurally generated walled cyberpunk city in the desert, year 2063. Orbit, zoom and fly around it in your browser, by day or by night.">
+<meta name="theme-color" content="#07080c">
+<title>Miami 2063</title>
+<meta name="description" content="A walled slum city in the desert, made entirely with Blender. Orbit, zoom and fly around it in your browser, by day or by night.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #e9edf5;
-    --dim: #9aa3b5;
-    --glass: rgba(12, 14, 22, 0.62);
-    --line: rgba(255, 255, 255, 0.12);
-    --accent: #ff2d6f;
-    --accent-2: #3a8bff;
+    --ink: #f4efe6;
+    --ink-2: rgba(244, 239, 230, 0.78);
+    --ink-3: rgba(244, 239, 230, 0.55);
+    --sodium: #ffad42;
+    --void: #07080c;
+    --gutter: 24px;
+    --top: max(var(--gutter), env(safe-area-inset-top));
+    --bottom: max(14px, env(safe-area-inset-bottom));
+    --left: max(var(--gutter), env(safe-area-inset-left));
+    --right: max(var(--gutter), env(safe-area-inset-right));
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #07080c; color: var(--ink); overflow: hidden;
-    font-family: "Chakra Petch", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+  html, body { margin: 0; height: 100%; background: var(--void); color: var(--ink); overflow: hidden;
+    font-family: "Archivo", system-ui, sans-serif; font-stretch: 100%;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  ::selection { background: var(--sodium); color: var(--void); }
+  canvas { position: fixed; inset: 0; display: block; width: 100%; height: 100dvh; touch-action: none; outline: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+    -webkit-user-select: none; user-select: none; }
+  button:focus-visible { outline: 2px solid var(--sodium); outline-offset: 2px; border-radius: 2px; }
+  svg { display: block; flex: none; }
 
-  .panel { position: fixed; background: var(--glass); border: 1px solid var(--line);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 14px; }
+  /* scrims keep the type legible over a bright sky or a lit street, nothing more */
+  .scrim { position: fixed; left: 0; right: 0; pointer-events: none; }
+  .scrim.top { top: 0; height: 240px;
+    background: linear-gradient(to bottom, rgba(7, 8, 12, 0.62), rgba(7, 8, 12, 0.28) 55%, rgba(7, 8, 12, 0)); }
+  .scrim.bottom { bottom: 0; height: 150px;
+    background: linear-gradient(to top, rgba(7, 8, 12, 0.7), rgba(7, 8, 12, 0.3) 55%, rgba(7, 8, 12, 0)); }
 
-  header.panel { top: max(16px, env(safe-area-inset-top)); left: 16px; padding: 14px 18px 12px; max-width: min(360px, calc(100vw - 32px)); }
-  h1 { margin: 0; font-size: 22px; letter-spacing: 0.22em; font-weight: 600; text-transform: uppercase; }
-  h1 span { color: var(--accent); }
-  header p { margin: 6px 0 0; color: var(--dim); font-size: 13px; line-height: 1.45; }
-  header a { color: var(--ink); }
+  /* title */
+  .title { position: fixed; top: var(--top); left: var(--left); max-width: min(25rem, calc(100vw - var(--left) - var(--right) - 190px));
+    pointer-events: none; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+  h1 { margin: 0; font-family: "Big Shoulders Display", "Archivo", sans-serif; font-weight: 800;
+    font-size: clamp(46px, 7vw, 88px); line-height: 0.84; letter-spacing: 0.005em; text-transform: uppercase; }
+  h1 span { color: var(--sodium); }
+  .title p { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 34ch; text-wrap: pretty; }
 
-  .time { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; display: flex; padding: 4px; gap: 4px; }
-  .time button, .views button {
-    font: inherit; color: var(--dim); background: transparent; border: 0; cursor: pointer;
-    border-radius: 10px; padding: 8px 14px; font-size: 14px; letter-spacing: 0.06em; white-space: nowrap;
-    transition: background 0.2s, color 0.2s;
-  }
-  .time button:hover, .views button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
-  .time button[aria-pressed="true"] { color: #fff; background: linear-gradient(135deg, var(--accent), #b0145a); }
-  .time button:focus-visible, .views button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+  /* day / night */
+  .time { position: fixed; top: var(--top); right: var(--right); display: flex; gap: 2px; }
+  .time button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
+    font-size: 13px; font-weight: 600; font-stretch: 80%; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-3); position: relative; transition: color 0.3s var(--ease); }
+  .time button::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px;
+    background: var(--sodium); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease); }
+  .time button:hover { color: var(--ink); }
+  .time button[aria-pressed="true"] { color: var(--ink); }
+  .time button[aria-pressed="true"]::after { transform: scaleX(1); }
+  .time svg { width: 16px; height: 16px; }
 
-  .views { bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; right: 16px; padding: 6px;
-    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-  .views::-webkit-scrollbar { display: none; }
-  .views button[aria-current="true"] { color: #fff; background: rgba(58, 139, 255, 0.28); }
+  /* camera views: a strip of named shots along the bottom */
+  .views { position: fixed; left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+    bottom: var(--bottom); display: flex; align-items: stretch; }
+  .strip { flex: 1; min-width: 0; display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; scrollbar-width: none; scroll-padding-inline: 40px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+            mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip::before, .strip::after { content: ""; flex: 0 0 22px; }
+  .strip button { flex: none; scroll-snap-align: center; position: relative; min-height: 48px; padding: 0 14px;
+    font-size: 13px; font-weight: 500; font-stretch: 78%; letter-spacing: 0.12em; text-transform: uppercase;
+    white-space: nowrap; color: var(--ink-3); transition: color 0.3s var(--ease); }
+  .strip button::before { content: ""; position: absolute; left: 14px; right: 14px; top: 6px; height: 2px;
+    background: var(--sodium); transform: scaleX(0); transition: transform 0.45s var(--ease); }
+  .strip button:hover { color: var(--ink); }
+  .strip button[aria-current="true"] { color: var(--ink); font-weight: 600; }
+  .strip button[aria-current="true"]::before { transform: scaleX(1); }
+  .step { flex: none; width: 44px; display: grid; place-items: center; color: var(--ink-2); transition: color 0.2s; }
+  .step:hover { color: var(--sodium); }
+  .step svg { width: 18px; height: 18px; }
 
-  .hint { position: fixed; right: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px);
-    color: var(--dim); font-size: 12px; text-align: right; line-height: 1.6; pointer-events: none;
-    text-shadow: 0 1px 3px #000; }
-
-  #loader { position: fixed; inset: 0; display: grid; place-items: center; background: #07080c; z-index: 5;
-    transition: opacity 0.8s; }
-  #loader.done { opacity: 0; pointer-events: none; }
-  .load-box { width: min(320px, 80vw); text-align: center; }
-  .load-box h2 { font-size: 18px; letter-spacing: 0.3em; margin: 0 0 18px; font-weight: 600; }
-  .bar { height: 3px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 0.2s; }
-  #load-text { margin-top: 12px; color: var(--dim); font-size: 13px; }
+  /* loading */
+  #loader { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: var(--void);
+    transition: opacity 0.9s var(--ease), filter 0.9s var(--ease); }
+  #loader.done { opacity: 0; filter: blur(12px); pointer-events: none; }
+  .load-box { width: min(300px, 78vw); }
+  .load-box h2 { margin: 0 0 22px; font-family: "Big Shoulders Display", "Archivo", sans-serif; font-weight: 800;
+    font-size: 64px; line-height: 0.84; text-transform: uppercase; }
+  .load-box h2 span { color: var(--sodium); }
+  .bar { height: 1px; background: rgba(244, 239, 230, 0.16); }
+  .bar i { display: block; height: 100%; background: var(--sodium); transform: scaleX(0); transform-origin: left; transition: transform 0.25s linear; }
+  #load-text { margin-top: 12px; font-size: 12px; font-stretch: 85%; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  #load-text.error { color: var(--sodium); text-transform: none; letter-spacing: 0; font-size: 14px; line-height: 1.5; }
 
   @media (max-width: 640px) {
-    header.panel { padding: 10px 14px; }
-    h1 { font-size: 17px; }
-    header p { display: none; }
-    .hint { display: none; }
-    .time button { padding: 7px 10px; }
+    :root { --gutter: 16px; }
+    .title { max-width: calc(100vw - var(--left) - var(--right)); }
+    .title p { margin-top: 10px; font-size: 14px; max-width: 30ch; }
+    h1 { font-size: min(44px, 11.5vw); }
+    /* icons only, so the switch clears the title; the words stay for screen readers */
+    .time button { width: 44px; justify-content: center; padding: 0; }
+    .time button::after { left: 12px; right: 12px; }
+    .time .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .time svg { width: 18px; height: 18px; }
+    .step { display: none; }
+    .scrim.top { height: 210px; }
+  }
+  /* phones held sideways: little height to spare */
+  @media (max-height: 500px) {
+    h1 { font-size: 38px; }
+    .title p { margin-top: 8px; font-size: 13px; max-width: 46ch; }
+    .scrim.top { height: 150px; }
+    .scrim.bottom { height: 110px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
 </style>
 <script type="importmap">
@@ -75,27 +128,41 @@
 </script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="3D view of the city"></canvas>
+<canvas id="view" tabindex="0" aria-label="3D view of the city. Drag to look around, scroll or pinch to zoom."></canvas>
+<div class="scrim top"></div>
+<div class="scrim bottom"></div>
 
-<header class="panel">
-  <h1>City <span>2063</span></h1>
-  <p>A walled slum city in the desert, made entirely with Python in Blender. Drag to look around, scroll or pinch to zoom.
-     <a href="https://github.com/CODEMOGGER12/cyberpunk-city-2063">Source on GitHub</a></p>
+<header class="title">
+  <h1>Miami <span>2063</span></h1>
+  <p>A walled slum city in the desert, made entirely with Blender. Drag to look around, scroll or pinch to zoom.</p>
 </header>
 
-<div class="time panel" role="group" aria-label="Time of day">
-  <button id="day" aria-pressed="true">Day</button>
-  <button id="night" aria-pressed="false">Night</button>
+<div class="time" role="group" aria-label="Time of day">
+  <button id="day" aria-pressed="true">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/>
+    </svg><span class="label">Day</span></button>
+  <button id="night" aria-pressed="false">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+      <path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/>
+    </svg><span class="label">Night</span></button>
 </div>
 
-<p class="hint">Drag: orbit · Right-drag or two fingers: pan<br>Scroll: zoom towards the cursor</p>
-<nav class="views panel" id="views" aria-label="Camera views"></nav>
+<nav class="views" aria-label="Camera views">
+  <button class="step" id="prev" aria-label="Previous view">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+  </button>
+  <div class="strip" id="views"></div>
+  <button class="step" id="next" aria-label="Next view">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+  </button>
+</nav>
 
 <div id="loader">
   <div class="load-box">
-    <h2>CITY 2063</h2>
+    <h2>Miami <span>2063</span></h2>
     <div class="bar"><i id="load-bar"></i></div>
-    <div id="load-text">Loading the city…</div>
+    <div id="load-text" role="status">Loading the city</div>
   </div>
 </div>
 

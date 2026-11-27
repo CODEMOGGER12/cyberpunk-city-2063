@@ -18,7 +18,8 @@ let info;
 try {
   info = await (await fetch('city.json')).json();
 } catch (e) {
-  loadText.textContent = 'Could not load city.json';
+  loadText.textContent = 'The city data could not be loaded. Check your connection and reload the page.';
+  loadText.classList.add('error');
   throw e;
 }
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
@@ -35,12 +36,13 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.85;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = mobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;           // the city never moves: draw shadows once
 
 let fitW = 0, fitH = 0;           // canvas size the renderer was last fitted to
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight || 1.6, 0.5, 40000);
+let lens = 35;                    // focal length of the current view, refitted when the screen turns
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
@@ -403,9 +405,11 @@ addEventListener('keydown', (e) => { if (e.key === 'n' || e.key === 'N') setTime
 // ---------------------------------------------------------------------------
 // camera views from the Blender scene
 // ---------------------------------------------------------------------------
-function lensToFov(lens) {
-  const h = 2 * Math.atan(18 / lens);
-  const v = 2 * Math.atan(Math.tan(h / 2) / camera.aspect);
+// a 36 mm sensor across the longer side of the screen, like Blender's auto sensor fit,
+// so a phone held upright sees the same height of the scene instead of a fisheye
+function lensToFov(mm) {
+  const half = Math.atan(18 / mm);
+  const v = camera.aspect >= 1 ? 2 * Math.atan(Math.tan(half) / camera.aspect) : 2 * half;
   return THREE.MathUtils.radToDeg(Math.min(v, 1.9));
 }
 function orbitPoint(pos, fwd) {
@@ -422,12 +426,18 @@ const views = info.cameras.map((c) => {
   return { label: c.name.replace(/^Cam_\d+_/, '').replace(/_/g, ' '), pos, target: orbitPoint(pos, fwd), lens: c.lens };
 });
 
-let tween = null;
+let tween = null, current = 0;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function goTo(i, instant = false) {
-  const v = views[i];
-  document.querySelectorAll('#views button').forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
-  const to = { pos: v.pos.clone(), target: v.target.clone(), fov: lensToFov(v.lens) };
-  if (instant) {
+  current = (i + views.length) % views.length;
+  const v = views[current];
+  const buttons = nav.querySelectorAll('button');
+  buttons.forEach((b, j) => b.setAttribute('aria-current', String(current === j)));
+  buttons[current].scrollIntoView({ inline: 'center', block: 'nearest', behavior: instant ? 'instant' : 'smooth' });
+  lens = v.lens;
+  const to = { pos: v.pos.clone(), target: v.target.clone(), fov: lensToFov(lens) };
+  if (instant || reduceMotion.matches) {
+    tween = null;
     camera.position.copy(to.pos); controls.target.copy(to.target); camera.fov = to.fov;
     camera.updateProjectionMatrix();
     dirty = true;
@@ -442,6 +452,14 @@ views.forEach((v, i) => {
   b.onclick = () => goTo(i);
   nav.appendChild(b);
 });
+$('prev').onclick = () => goTo(current - 1);
+$('next').onclick = () => goTo(current + 1);
+// a mouse wheel over the strip scrolls it sideways
+nav.addEventListener('wheel', (e) => {
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  nav.scrollLeft += e.deltaY;
+  e.preventDefault();
+}, { passive: false });
 controls.addEventListener('start', () => { tween = null; });
 controls.addEventListener('change', () => { dirty = true; });
 
@@ -453,8 +471,13 @@ const loader = new GLTFLoader().setDRACOLoader(draco);
 const gltf = await loader.loadAsync('city.glb', (e) => {
   const total = e.total || 12.5e6;
   const f = Math.min(1, e.loaded / total);
-  $('load-bar').style.width = `${(f * 100).toFixed(0)}%`;
-  loadText.textContent = f < 1 ? `Loading the city… ${(e.loaded / 1e6).toFixed(1)} MB` : 'Building the shaders…';
+  $('load-bar').style.transform = `scaleX(${f.toFixed(3)})`;
+  loadText.textContent = f < 1 ? `Loading the city  ${(e.loaded / 1e6).toFixed(1)} / ${(total / 1e6).toFixed(1)} MB`
+                               : 'Lighting the streets';
+}).catch((e) => {
+  loadText.textContent = 'The city could not be loaded. Check your connection and reload the page.';
+  loadText.classList.add('error');
+  throw e;
 });
 gltf.scene.traverse((o) => {
   if (!o.isMesh) return;
@@ -467,6 +490,12 @@ gltf.scene.traverse((o) => {
   o.castShadow = !glow && name !== 'Desert_Ground';
   o.receiveShadow = !glow;
   o.frustumCulled = name !== 'Desert_Ground';
+  // once a buffer is on the GPU its copy in JavaScript is dead weight (about 200 MB):
+  // dropping it keeps phones from running out of memory
+  if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+  for (const a of [...Object.values(o.geometry.attributes), o.geometry.index]) {
+    if (a) a.onUpload(function () { this.array = null; });
+  }
 });
 scene.add(gltf.scene);
 
@@ -487,6 +516,7 @@ function fit() {
   if (!w || !h || (w === fitW && h === fitH)) return;
   fitW = w; fitH = h;
   camera.aspect = w / h;
+  if (!tween) camera.fov = lensToFov(lens);
   camera.updateProjectionMatrix();
   renderer.setSize(w, h, false);
   composer.setSize(w, h);
